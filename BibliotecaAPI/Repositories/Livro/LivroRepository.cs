@@ -21,9 +21,11 @@ namespace BibliotecaAPI.Repositories.Livro
             return await _context.Livros.ToListAsync();
         }
 
-        public async Task<Models.Livro> Atualizar(int id, CreateLivroDTO dto)
+        // Marca a entidade como modificada no contexto. Commit/SaveChanges fica com o UnitOfWork.
+        public Task Update(Models.Livro livro)
         {
-            return await _context.Livros.At
+            _context.Livros.Update(livro);
+            return Task.CompletedTask;
         }
 
         /*public async Task<Models.Livro> Adicionar( createdLivroDTO)

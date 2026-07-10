@@ -4,17 +4,19 @@ using BibliotecaAPI.Repositories.Livro;
 using BibliotecaAPI.UnitOfWork;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace BibliotecaAPI.Service
 {
     public class LivroService : ILivroService
     {
-        private readonly     repository;
+        private ILivroRepository repository;
         private IUnitOfWork unitOfWork;
 
-        public LivroService(ILivroRepository livroRepository)
+        public LivroService(ILivroRepository livroRepository, IUnitOfWork unitOfWork)
         {
             repository = livroRepository;
+            this.unitOfWork = unitOfWork;
         }
 
         /*public async Task Adicionar(CreateLivroDTO createLivroDTO) {
@@ -30,9 +32,24 @@ namespace BibliotecaAPI.Service
             await repository.Adicionar(new CreateLivroDTO(livro));
         }*/
 
-        public async Task Atualizar(int id,CreateLivroDTO paraAtualizar)
+        public async Task Atualizar(int id,CreateLivroDTO dto)
         {
-            var Livro = repository.atua
+            var livro = await GetByIdAsync(id);
+
+            if (livro == null)
+            {
+                throw new KeyNotFoundException($"Livro com id {id} não encontrado.");
+            }
+
+            // Atualiza as propriedades do livro com os valores do DTO
+            livro.Titulo = dto.Titulo;
+            livro.Descricao = dto.Descricao;
+            livro.Autor = dto.Autor;
+            livro.Ano = dto.Ano;
+            livro.Disponivel = dto.Disponivel;
+
+            await repository.Update(livro);
+            await unitOfWork.Commit();
         }
 
         public async Task<Livro> GetByIdAsync(int id)

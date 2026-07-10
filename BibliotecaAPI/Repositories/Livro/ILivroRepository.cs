@@ -8,7 +8,8 @@ namespace BibliotecaAPI.Repositories.Livro
 
         Task<ICollection<Models.Livro?>> GetAll();
 
-        Task<Models.Livro> Atualizar(int id, CreateLivroDTO createLivroDTO);
+        // Atualiza a entidade (não persiste) — commit fica a cargo do UnitOfWork
+        Task Update(Models.Livro livro);
 
         // Task<Models.Livro> Adicionar(CreateLivroDTO createLivroDTO);
     }
