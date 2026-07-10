@@ -28,7 +28,7 @@ namespace BibliotecaAPI.Controllers
         }*/
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Atualizar(int id, CreateLivroDTO dto)
+        public async Task<IActionResult> Atualizar(int id,[FromBody] CreateLivroDTO dto)
         {
             await _livroService.Atualizar(id, dto);
 
@@ -50,7 +50,7 @@ namespace BibliotecaAPI.Controllers
         }
 
         [HttpPut({"id}")]
-        public async Task<IActionResult> Update(int id, CreateLivroDTO dto)
+        public async Task<IActionResult> Update(int id,[FromBody] CreateLivroDTO dto)
         {
             var livro = await _livroService.Atualizar(id, dto);
             return 
