@@ -1,0 +1,42 @@
+# Visual Studio
+.vs/
+.vscode/
+.idea/
+
+# Build
+[Bb]in/
+[Oo]bj/
+out/
+publish/
+artifacts/
+
+# User files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs
+*.log
+
+# Test results
+TestResults/
+coverage/
+
+# NuGet
+packages/
+*.nupkg
+
+# Databases
+*.mdf
+*.ldf
+*.db
+*.sqlite
+
+# Secrets
+appsettings.*.json
+secrets.json
+
+# Windows/macOS
+Thumbs.db
+.DS_Store
