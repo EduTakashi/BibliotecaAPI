@@ -6,14 +6,17 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BibliotecaAPI.Controllers
 {
-    public class LivroController
+    [ApiController]
+    [Route("controller")]
+    public class LivroController : ControllerBase
     {
         private BibliotecaContext bibliotecaContext;
         private LivroService _livroService;
 
-        public LivroController(BibliotecaContext bibliotecaContext)
+        public LivroController(BibliotecaContext bibliotecaContext, LivroService service)
         {
             this.bibliotecaContext = bibliotecaContext;
+            _livroService = service;
         }
 
         /*[HttpPost]
@@ -44,6 +47,13 @@ namespace BibliotecaAPI.Controllers
         {
             var livro = await _livroService.GetByIdAsync(id);
             return Ok(livro);
+        }
+
+        [HttpPut({"id}")]
+        public async Task<IActionResult> Update(int id, CreateLivroDTO dto)
+        {
+            var livro = await _livroService.Atualizar(id, dto);
+            return 
         }
     }
 }
