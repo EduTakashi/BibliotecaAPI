@@ -52,7 +52,7 @@ namespace BibliotecaAPI.Service
             await unitOfWork.Commit();
         }
 
-        public async Task<Livro> GetByIdAsync(int id)
+        public async Task<LivroResponseDTO> GetByIdAsync(int id)
         {
             return await repository.GetByIdAsync(id);
            

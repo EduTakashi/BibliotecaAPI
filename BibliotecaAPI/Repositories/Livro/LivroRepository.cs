@@ -1,5 +1,6 @@
 ﻿
 using BibliotecaAPI.DTOs;
+using BibliotecaAPI.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace BibliotecaAPI.Repositories.Livro

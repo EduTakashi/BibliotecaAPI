@@ -12,6 +12,6 @@ namespace BibliotecaAPI.Service
 
         Task<ICollection<Models.Livro>> GetAll();
 
-        Task<Models.Livro> Atualizar(int id, CreateLivroDTO createLivroDTO);
+        Task Atualizar(int id, CreateLivroDTO createLivroDTO);
     }
 }

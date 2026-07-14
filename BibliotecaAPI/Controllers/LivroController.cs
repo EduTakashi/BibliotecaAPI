@@ -43,7 +43,7 @@ namespace BibliotecaAPI.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetById(int id)
+        public async Task<IActionResult<LivroResponseDTO>> GetById(int id)
         {
             var livro = await _livroService.GetByIdAsync(id);
             return Ok(livro);
@@ -53,7 +53,7 @@ namespace BibliotecaAPI.Controllers
         public async Task<IActionResult> Update(int id,[FromBody] CreateLivroDTO dto)
         {
             var livro = await _livroService.Atualizar(id, dto);
-            return 
+            return NoContent();
         }
     }
 }

@@ -4,7 +4,7 @@ namespace BibliotecaAPI.Repositories.Livro
 {
     public interface ILivroRepository 
     {
-        Task<Models.Livro?> GetByIdAsync(int id);
+        Task<LivroResponseDTO> GetByIdAsync(int id);
 
         Task<ICollection<Models.Livro?>> GetAll();
 
