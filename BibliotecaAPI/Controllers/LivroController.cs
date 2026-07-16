@@ -36,24 +36,32 @@ namespace BibliotecaAPI.Controllers
         }
 
         [HttpGet]
-        public async Task<ICollection<Livro>> GetAll()
+        public async Task<ActionResult<ICollection<Livro>>> GetAll()
         {
             var livro = await _livroService.GetAll();
             return Ok(livro);
         }
 
         [HttpGet("{id}")]
-        public async Task<IActionResult<LivroResponseDTO>> GetById(int id)
+        public async Task<ActionResult<LivroResponseDTO>> GetById(int id)
         {
             var livro = await _livroService.GetByIdAsync(id);
             return Ok(livro);
         }
 
-        [HttpPut({"id}")]
-        public async Task<IActionResult> Update(int id,[FromBody] CreateLivroDTO dto)
+        /*([HttpPut("{id}")]
+        public async Task<IActionResult> Update(int id, [FromBody] CreateLivroDTO dto)
         {
             var livro = await _livroService.Atualizar(id, dto);
             return NoContent();
+        }*/
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            await _livroService.Delete(id);
+            return Ok();
         }
+
     }
 }

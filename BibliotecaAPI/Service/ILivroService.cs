@@ -8,7 +8,7 @@ namespace BibliotecaAPI.Service
 
         // Task Atualizar(int id,CreateLivroDTO createLivroDTO);
 
-        Task<Models.Livro> GetByIdAsync(int id);
+        Task<LivroResponseDTO> GetByIdAsync(int id);
 
         Task<ICollection<Models.Livro>> GetAll();
 

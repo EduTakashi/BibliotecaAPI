@@ -34,7 +34,7 @@ namespace BibliotecaAPI.Service
 
         public async Task Atualizar(int id,CreateLivroDTO dto)
         {
-            var livro = await GetByIdAsync(id);
+            var livro = await repository.GetByIdAsync(id);
 
             if (livro == null)
             {
@@ -54,13 +54,32 @@ namespace BibliotecaAPI.Service
 
         public async Task<LivroResponseDTO> GetByIdAsync(int id)
         {
-            return await repository.GetByIdAsync(id);
-           
+            var livro = await repository.GetByIdAsync(id);
+
+            if (livro == null)
+            {
+                throw new KeyNotFoundException($"Livro com id {id} não encontrado.");
+            }
+
+            return new LivroResponseDTO(livro);
         }
 
         public async Task<ICollection<Livro>> GetAll()
         {
             return await repository.GetAll();
+        }
+
+        public async Task Delete(int id)
+        {
+            var livro = await repository.GetByIdAsync(id);
+
+            if (livro == null)
+            {
+                throw new KeyNotFoundException($"Livro com id {id} não encontrado.");
+            }
+
+            await repository.Delete(livro);
+            await unitOfWork.Commit();
         }
     }
 }

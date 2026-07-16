@@ -22,10 +22,15 @@ namespace BibliotecaAPI.Repositories.Livro
             return await _context.Livros.ToListAsync();
         }
 
-        // Marca a entidade como modificada no contexto. Commit/SaveChanges fica com o UnitOfWork.
         public Task Update(Models.Livro livro)
         {
             _context.Livros.Update(livro);
+            return Task.CompletedTask;
+        }
+
+        public Task Delete(Models.Livro livro)
+        {
+            _context.Livros.Remove(livro);
             return Task.CompletedTask;
         }
 
